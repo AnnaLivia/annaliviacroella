@@ -1,0 +1,6 @@
+.cache/
+__pycache__/
+Immagini, loghi e altro/
+source-home.html
+preview-*.png
+
