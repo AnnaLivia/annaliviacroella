@@ -1,37 +1,55 @@
 # Anna Livia Croella — academic website
 
-Versione statica del sito personale, pubblicata con GitHub Pages:
+**[Visit the website](https://annalivia.github.io/academic-website/)**
 
-**https://annalivia.github.io/academic-website/**
+Personal academic website of Anna Livia Croella, tenure-track Assistant Professor at **Universitas Mercatorum**, Faculty of Technological and Innovation Sciences, also affiliated with **DIAG, Sapienza University of Rome**.
 
-Il sito comprende la homepage, le pubblicazioni, il curriculum, la didattica, le pagine dei corsi e gli annunci. Le immagini sono salvate in `assets/`. I documenti e le risorse esterne (Google Drive, mappe, DOI e profili accademici) mantengono i collegamenti originali.
+The office remains at Sapienza: **Room A102, Via Ariosto 25, 00185 Rome, Italy**.
 
-## Modificare il sito
+## Structure
 
-- Homepage: `index.html`.
-- Altre pagine: `index.html` nella cartella corrispondente, per esempio `publications/index.html` e `teaching/index.html`.
-- Navigazione e adattamenti per schermi piccoli: `assets/site.css`.
-- Le pagine conservano le regole grafiche del sito originale per riprodurne l'aspetto.
+- Research: themes, methods and selected work.
+- Publications: searchable bibliography with DOI, code and project links.
+- Software: AVOC, TSRSP benchmark instances and SoS.
+- Teaching: current course, previous academic years and course materials.
+- CV: appointments, education, awards and the full CV.
+- Contact: institutional email, office hours and directions.
 
-Le modifiche inviate al branch `main` vengono pubblicate automaticamente da GitHub Pages. In **Settings → Pages**, la sorgente è **Deploy from a branch**, branch **main**, cartella **/(root)**.
+The visual design takes inspiration from [Fabio Furini's academic website](https://fabiofurini.github.io/), with an original layout and implementation. All existing course and project URLs are preserved.
 
-## Anteprima locale
+## Edit and rebuild
 
-Con Python installato, dalla cartella del repository:
+The maintainable sources are in `content/`, the shared layout is in `templates/base.html`, and the styles are in `assets/academic.css`.
+
+- Homepage: `content/home.html`.
+- Publications: `content/publications.json` (set `selected: false` to omit an item from the homepage).
+- Research, software, CV and course index: the corresponding file in `content/`.
+- Individual course/project pages: `content/pages/`; `__` represents a directory separator.
+- Shared navigation, footer and contact information: `templates/base.html`.
+- Course metadata and shared awards/research summaries: `scripts/build.py`.
+
+After editing, regenerate the published HTML:
+
+```powershell
+python scripts/build.py
+```
+
+The builder uses the Python standard library and does not access the network. Commit both source changes and generated HTML, then push to `main`. **GitHub Pages publishes from `main`, directory `/`.** Direct edits to generated `index.html` files are overwritten by the next build.
+
+For a local preview:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Aprire http://localhost:8000.
+Open http://localhost:8000. No Node.js, application server or Jekyll build is required.
 
-## Ripetere l'importazione
+## Assets and sources
 
-```powershell
-python -m pip install -r requirements.txt
-python scripts/migrate.py
-```
+- Portrait, Sapienza logo and existing teaching/project materials: the owner's original website.
+- Mercatorum logo: [official university website](https://www.unimercatorum.it/img/logo/logo.png), downloaded on 30 November 2026. The logo is used to identify the affiliation.
+- Inter and Source Serif 4 fonts are served locally; their SIL Open Font License files are included in `assets/fonts/`.
+- Bibliographic details for the two food donation teaching-case publications were checked against their DOI records.
+- External resources such as Google Drive documents, Classroom pages, DOI records and research profiles retain their external links.
 
-Lo script importa le pagine pubbliche da https://annaliviacroella.site.uniroma1.it e usa una cache locale in `.cache/`. Per riscaricare una pagina, eliminare il relativo file di cache prima di eseguire lo script. **Una nuova importazione sovrascrive le modifiche manuali ai file HTML.**
-
-Il sito non richiede Node.js, compilazione o un server applicativo. `.nojekyll` permette a GitHub Pages di servire direttamente i file statici.
+The site supports small screens, keyboard navigation, reduced motion, printing and a persistent light/dark theme. JavaScript enhances the navigation, publication search and colour theme; content remains readable without it.

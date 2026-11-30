@@ -1,0 +1,53 @@
+[
+  {
+    "title": "An exact approach for the Train Single-Routing Selection Problem",
+    "authors": "A. L. Croella, F. Furini, I. Ljubić, B. Pascariu, P. Pellegrini, P. San Segundo",
+    "venue": "European Journal of Operational Research",
+    "year": 2026,
+    "doi": "10.1016/j.ejor.2026.08.028",
+    "links": [{"label": "Instances", "url": "https://github.com/AnnaLivia/TSRSP-Instances"}, {"label": "Project", "url": "publications/tsrsp/"}]
+  },
+  {
+    "title": "Strong bounds for large-scale Minimum Sum-of-Squares Clustering",
+    "authors": "A. L. Croella, V. Piccialli, A. M. Sudoso",
+    "venue": "European Journal of Operational Research",
+    "year": 2026,
+    "doi": "10.1016/j.ejor.2026.07.045",
+    "links": [{"label": "Code", "url": "https://github.com/AnnaLivia/AVOC"}, {"label": "Project", "url": "publications/avoc/"}]
+  },
+  {
+    "title": "MaxSAT approach for solving a new Dynamic Discretization Discovery model for train rescheduling problems",
+    "authors": "A. L. Croella, B. Luteberget, C. Mannino, P. Ventura",
+    "venue": "Computers & Operations Research",
+    "year": 2024,
+    "doi": "10.1016/j.cor.2024.106679",
+    "award": "Honorable Mention, 2022 RAS Student Paper Competition — INFORMS Railway Applications Section",
+    "links": []
+  },
+  {
+    "title": "Disruption management in railway systems by safe place assignment",
+    "authors": "A. L. Croella, V. Dal Sasso, L. Lamorgese, C. Mannino, P. Ventura",
+    "venue": "Transportation Science",
+    "year": 2022,
+    "doi": "10.1287/trsc.2021.1107",
+    "links": []
+  },
+  {
+    "title": "Case—Optimizing Food Donation Delivery for Nonprofit Company Logica&Co",
+    "authors": "A. L. Croella, M. Gregori",
+    "venue": "INFORMS Transactions on Education",
+    "year": 2025,
+    "doi": "10.1287/ited.2023.0042cs",
+    "selected": false,
+    "links": [{"label": "Simulator & documentation", "url": "publications/sos/"}]
+  },
+  {
+    "title": "Case Article—Optimizing Food Donation Delivery for the Nonprofit Company Logica&Co",
+    "authors": "A. L. Croella, M. Gregori",
+    "venue": "INFORMS Transactions on Education",
+    "year": 2025,
+    "doi": "10.1287/ited.2023.0042ca",
+    "selected": false,
+    "links": [{"label": "Simulator & documentation", "url": "publications/sos/"}]
+  }
+]
