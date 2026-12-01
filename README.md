@@ -32,7 +32,7 @@ The maintainable sources are in `content/`, the shared layout is in `templates/b
 
 ## Update the CV
 
-Replace **`curriculum/cv.pdf`**, keeping this exact filename. The CV page links directly to this local PDF: no Google Drive link or HTML edit is needed when the PDF is replaced. The supplied `CV 09 nov 2026.pdf` was renamed to this stable filename. There is no hardcoded update date to maintain separately.
+Replace **`curriculum/cv.pdf`**, keeping this exact filename. The CV page links directly to this local PDF: no Google Drive link or HTML edit is needed when the PDF is replaced. The linked PDF is the current Italian public CV, generated from the local CV sources. Private variants and the original Word remain excluded from Git. There is no hardcoded update date to maintain separately.
 
 ## Address and publication status
 
