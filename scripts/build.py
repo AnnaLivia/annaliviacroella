@@ -27,6 +27,7 @@ def award_list(root, featured=False):
         year = '<time' + date + '>' + escape(award['year']) + '</time>'
         title = escape(award['title'])
         if featured:
+            title = '<br>'.join(escape(part) for part in re.split(r'\s+[—–-]\s+', award['title']))
             link = root + 'curriculum/#' + award['id']
             rows.append('<li>' + year + '<a href="' + escape(link, quote=True) + '">' + title + '</a></li>')
         else:
