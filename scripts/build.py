@@ -193,7 +193,7 @@ error_page = substitute(TEMPLATE, {
     'canonical': SITE_URL + '404.html', 'page_class': 'inner-page',
     'year': datetime.now(timezone.utc).year,
     'navigation': navigation('', '/annaliviacroella/'),
-    'content': '<div class="page-heading"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="page-intro">The page may have moved. Browse research, publications or teaching from the navigation above.</p></div><div class="page-body"><a class="button button-primary" href="/annaliviacroella/">Back to the homepage</a></div>',
+    'content': '<div class="page-heading"><p class="eyebrow">404</p><h1>Page not found</h1><p class="page-intro">The page may have moved. Browse research, publications or teaching from the navigation above.</p></div><div class="page-body"><a class="button button-primary" href="/annaliviacroella/">Back to the homepage</a></div>',
 })
 (ROOT / '404.html').write_text(error_page, encoding='utf-8')
 urls = [SITE_URL + (str(p.parent.relative_to(ROOT)).replace('\\', '/') + '/' if p.parent != ROOT else '') for p in pages]
