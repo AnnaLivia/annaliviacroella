@@ -2,7 +2,7 @@
 
 **[Visit the website](https://annalivia.github.io/annaliviacroella/)**
 
-Personal academic website of Anna Livia Croella, tenure-track Assistant Professor at **Universitas Mercatorum**, Faculty of Technological and Innovation Sciences, and lecturer at **DIAG, Sapienza University of Rome**.
+Personal academic website of Anna Livia Croella, tenure-track Assistant Professor at **Universitas Mercatorum**, Faculty of Technological and Innovation Sciences, and Adjunct Professor at **DIAG, Sapienza University of Rome**.
 
 The office remains at Sapienza: **Room A102, Via Ariosto 25, 00185 Rome, Italy**.
 
