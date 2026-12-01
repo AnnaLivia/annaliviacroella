@@ -1,25 +1,33 @@
 <section class="hero" aria-labelledby="profile-name">
-  <div class="hero-portrait"><img class="portrait" src="{{root}}assets/portrait.jpg" width="210" height="210" alt="Anna Livia Croella"><p class="portrait-caption">Operations Research<br>Rome, Italy</p></div>
+  <div class="hero-portrait"><div class="portrait-frame"><img class="portrait" src="{{root}}assets/portrait.jpg" width="210" height="210" alt="Anna Livia Croella"></div></div>
   <div>
-    <p class="eyebrow">Operations Research · Mathematical Optimization</p>
+    <p class="eyebrow">Operations Research · Combinatorial Optimization</p>
     <h1 id="profile-name">Anna Livia Croella</h1>
     <p class="role">Tenure-track Assistant Professor</p>
-    <p class="primary-affiliation"><a href="https://www.unimercatorum.it/">Universitas Mercatorum</a></p>
-    <p class="faculty">Faculty of Technological and Innovation Sciences</p>
+    <p class="academic-field">Scientific-disciplinary sector: <strong>MATH-06/A</strong></p>
     <p class="hero-statement">Combinatorial optimization and mixed-integer programming, with applications to railway operations, scheduling, waste management and clustering.</p>
-    <div class="button-row"><a class="button button-primary" href="{{root}}publications/">Publications</a><a class="button" href="{{root}}research/">Research</a><a class="button" href="{{root}}curriculum/">Curriculum vitae</a><a class="button" href="#contact">Contact</a></div>
-    <div class="profile-links"><a href="https://scholar.google.it/citations?user=l1wrRrYAAAAJ">Google Scholar ↗</a><a href="https://github.com/AnnaLivia">GitHub ↗</a><a href="https://www.linkedin.com/in/annaliviacroella">LinkedIn ↗</a></div>
   </div>
 </section>
 <section class="affiliations" aria-label="Academic affiliations">
-  <div class="affiliation"><a class="affiliation-logo" href="https://www.unimercatorum.it/"><img src="{{root}}assets/mercatorum-logo.png" alt="Università Mercatorum" width="220" height="124"></a><div><small>Primary affiliation</small><h2><a href="https://www.unimercatorum.it/">Universitas Mercatorum</a></h2><p>Faculty of Technological<br>and Innovation Sciences</p></div></div>
-  <div class="affiliation"><a class="affiliation-logo" href="https://www.uniroma1.it/en"><img src="{{root}}assets/sapienza-wordmark.png" alt="Sapienza Università di Roma" width="220" height="90"></a><div><small>Secondary affiliation</small><h2><a href="https://www.diag.uniroma1.it/en">Sapienza University of Rome</a></h2><p>Department of Computer, Control and Management Engineering (DIAG)</p></div></div>
+  <div class="affiliation"><a class="affiliation-logo" href="https://www.unimercatorum.it/"><img src="{{root}}assets/mercatorum-logo.png" alt="Università Mercatorum" width="220" height="124"></a><div><h2><a href="https://www.unimercatorum.it/">Universitas Mercatorum</a></h2><p>Faculty of Technological<br>and Innovation Sciences</p></div></div>
+  <div class="affiliation"><a class="affiliation-logo" href="https://www.uniroma1.it/en"><img src="{{root}}assets/sapienza-wordmark.png" alt="Sapienza Università di Roma" width="220" height="90"></a><div><p class="affiliation-role">Lecturer at</p><h2><a href="https://www.diag.uniroma1.it/en">Sapienza University of Rome</a></h2><p>Department of Computer, Control and Management Engineering (DIAG)</p></div></div>
 </section>
 <section class="section about-layout" aria-labelledby="about-title">
-  <div class="about-copy"><p class="eyebrow">About</p><h2 id="about-title">Research &amp; background</h2><p>I am a tenure-track Assistant Professor at <a href="https://www.unimercatorum.it/">Universitas Mercatorum</a>, Faculty of Technological and Innovation Sciences. I am also affiliated with the Department of Computer, Control and Management Engineering “Antonio Ruberti” (DIAG) at Sapienza University of Rome, where my office is located.</p><p>My research interests lie in combinatorial optimization and mixed-integer programming, with applications to train dispatching, job shop scheduling, waste management and fair clustering.</p><p>I received my PhD in Operations Research from Sapienza University of Rome in May 2022, where I also obtained my MSc in Management Engineering.</p><a class="text-link" href="{{root}}curriculum/">Academic background &amp; awards →</a></div>
-  <aside class="interest-panel" aria-labelledby="interests-title"><h3 id="interests-title">Research interests</h3><ul><li>Combinatorial optimization</li><li>Mixed-integer programming</li><li>Train dispatching</li><li>Job shop scheduling</li><li>Waste management</li><li>Fair clustering</li></ul></aside>
+  <div class="about-copy">
+    <p class="eyebrow">About</p><h2 id="about-title">Research &amp; background</h2>
+    <p>I am a tenure-track Assistant Professor at <a href="https://www.unimercatorum.it/">Universitas Mercatorum</a>, Faculty of Technological and Innovation Sciences. I am also a lecturer at the Department of Computer, Control and Management Engineering “Antonio Ruberti” (DIAG) at Sapienza University of Rome, where my office is located.</p>
+    <p>My research interests lie in combinatorial optimization and mixed-integer programming, with applications to train dispatching, job shop scheduling, waste management and clustering.</p>
+    <p>I received my PhD in Operations Research from Sapienza University of Rome in May 2022, where I also obtained my MSc in Management Engineering.</p>
+    <a class="text-link" href="{{root}}curriculum/">Academic background &amp; awards →</a>
+  </div>
+  <aside class="interest-panel" aria-labelledby="interests-title"><h3 id="interests-title">Research interests</h3><ul><li>Combinatorial optimization</li><li>Mixed-integer programming</li><li>Train scheduling</li><li>Clustering</li><li>Job shop scheduling</li><li>Waste management</li></ul></aside>
 </section>
-<section class="section" aria-labelledby="research-title"><div class="section-head"><div><p class="eyebrow">Research</p><h2 id="research-title">Lines of work</h2></div><a class="text-link" href="{{root}}research/">Explore research themes →</a></div>{{research_cards}}</section>
-<section class="section" aria-labelledby="publications-title"><div class="section-head"><div><p class="eyebrow">Selection</p><h2 id="publications-title">Selected publications</h2></div><a class="text-link" href="{{root}}publications/">Publications &amp; research profiles →</a></div><div class="publication-list">{{selected_publications}}</div></section>
-<section class="section" aria-labelledby="awards-title"><div class="section-head"><div><p class="eyebrow">Recognition</p><h2 id="awards-title">Awards &amp; distinctions</h2></div></div>{{awards}}</section>
-<section class="section" id="contact" aria-labelledby="contact-title"><div class="section-head"><div><p class="eyebrow">Get in touch</p><h2 id="contact-title">Contact &amp; office</h2></div></div><div class="contact-grid"><div><h3>Contact</h3><p><a href="mailto:annalivia.croella@uniroma1.it">annalivia.croella@uniroma1.it</a><br><a href="tel:+390677274099">+39 06 77274099</a></p><p>Office hours: Monday, 11:00–12:00,<br>by appointment.</p></div><div><h3>Office at Sapienza</h3><address>Department of Computer, Control and Management Engineering “Antonio Ruberti” (DIAG)<br>Sapienza University of Rome<br><strong>Room A102</strong> · Via Ariosto 25<br>00185 Rome, Italy</address><p class="office-note">My office remains at Sapienza.</p><p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Ariosto+25+Roma">Directions to the office ↗</a></p></div></div></section>
+<section class="section" aria-labelledby="selected-publications-title">
+  <div class="section-head"><h2 id="selected-publications-title">Selected publications</h2><a class="text-link" href="{{root}}publications/">View all publications →</a></div>
+  <div class="publication-list">{{selected_publications}}</div>
+</section>
+<section class="section" aria-labelledby="awards-title">
+  <div class="section-head"><h2 id="awards-title">Awards</h2><a class="text-link" href="{{root}}curriculum/#awards">All awards &amp; distinctions →</a></div>
+  {{featured_awards}}
+</section>
+<section class="section" id="contact" aria-labelledby="contact-title"><div class="section-head"><div><p class="eyebrow">Get in touch</p><h2 id="contact-title">Contact &amp; office</h2></div></div><div class="contact-grid"><div><h3>Contact</h3><p><a href="mailto:annalivia.croella@unimercatorum.it">annalivia.croella@unimercatorum.it</a><br><a href="mailto:annalivia.croella@uniroma1.it">annalivia.croella@uniroma1.it</a><br><a href="tel:+390677274099">+39 06 77274099</a></p><p>Office hours: Monday, 11:00–12:00,<br>by appointment.</p></div><div><h3>Office at Sapienza</h3><address>Department of Computer, Control and Management Engineering “Antonio Ruberti” (DIAG)<br>Sapienza University of Rome<br><strong>Room A102</strong> · Via Ariosto 25<br>00185 Rome, Italy</address><p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Ariosto+25+Roma">Open in Maps ↗</a></p></div></div></section>

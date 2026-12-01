@@ -5,15 +5,27 @@
     "venue": "European Journal of Operational Research",
     "year": 2026,
     "doi": "10.1016/j.ejor.2026.08.028",
-    "links": [{"label": "Instances", "url": "https://github.com/AnnaLivia/TSRSP-Instances"}, {"label": "Project", "url": "publications/tsrsp/"}]
+    "links": [
+      {
+        "label": "Instances",
+        "url": "https://github.com/AnnaLivia/TSRSP"
+      }
+    ],
+    "id": "train-routing-2026"
   },
   {
     "title": "Strong bounds for large-scale Minimum Sum-of-Squares Clustering",
     "authors": "A. L. Croella, V. Piccialli, A. M. Sudoso",
     "venue": "European Journal of Operational Research",
-    "year": 2026,
+    "year": 2027,
     "doi": "10.1016/j.ejor.2026.07.045",
-    "links": [{"label": "Code", "url": "https://github.com/AnnaLivia/AVOC"}, {"label": "Project", "url": "publications/avoc/"}]
+    "links": [
+      {
+        "label": "Code",
+        "url": "https://github.com/AnnaLivia/AVOC"
+      }
+    ],
+    "id": "clustering-bounds-2026"
   },
   {
     "title": "MaxSAT approach for solving a new Dynamic Discretization Discovery model for train rescheduling problems",
@@ -21,8 +33,8 @@
     "venue": "Computers & Operations Research",
     "year": 2024,
     "doi": "10.1016/j.cor.2024.106679",
-    "award": "Honorable Mention, 2022 RAS Student Paper Competition — INFORMS Railway Applications Section",
-    "links": []
+    "links": [],
+    "id": "train-rescheduling-2024"
   },
   {
     "title": "Disruption management in railway systems by safe place assignment",
@@ -30,7 +42,8 @@
     "venue": "Transportation Science",
     "year": 2022,
     "doi": "10.1287/trsc.2021.1107",
-    "links": []
+    "links": [],
+    "id": "safe-place-assignment-2022"
   },
   {
     "title": "Case—Optimizing Food Donation Delivery for Nonprofit Company Logica&Co",
@@ -38,8 +51,13 @@
     "venue": "INFORMS Transactions on Education",
     "year": 2025,
     "doi": "10.1287/ited.2023.0042cs",
-    "selected": false,
-    "links": [{"label": "Simulator & documentation", "url": "publications/sos/"}]
+    "links": [
+      {
+        "label": "Software",
+        "url": "https://github.com/AnnaLivia/SoS"
+      }
+    ],
+    "id": "food-donation-case-2025"
   },
   {
     "title": "Case Article—Optimizing Food Donation Delivery for the Nonprofit Company Logica&Co",
@@ -47,7 +65,48 @@
     "venue": "INFORMS Transactions on Education",
     "year": 2025,
     "doi": "10.1287/ited.2023.0042ca",
-    "selected": false,
-    "links": [{"label": "Simulator & documentation", "url": "publications/sos/"}]
+    "links": [
+      {
+        "label": "Software",
+        "url": "https://github.com/AnnaLivia/SoS"
+      }
+    ],
+    "id": "food-donation-article-2025"
+  },
+  {
+    "id": "repair-sequence-2025",
+    "title": "OPT-RecSIM: An optimization-simulation integrated system for the repair sequence optimization problem",
+    "authors": "A. Maji, A. L. Croella, V. Dose, G. D’Agostino, L. Palagi, A. Tofani",
+    "venue": "Electric Power Systems Research",
+    "year": 2025,
+    "doi": "10.1016/j.epsr.2025.111995",
+    "links": []
+  },
+  {
+    "id": "surgical-units-2025",
+    "title": "Multi-criteria Optimization Scheduling of Surgical Units: A Case Study at Policlinico Umberto I of Rome",
+    "authors": "A. L. Croella, E. M. Tronci, A. Nastasi, L. Palagi, F. Petitti, F. Romano",
+    "venue": "Operations Research Forum",
+    "year": 2025,
+    "doi": "10.1007/s43069-025-00432-1",
+    "links": []
+  },
+  {
+    "id": "biomethane-production-2024",
+    "title": "A Location-Sizing and Routing model for a Biomethane Production Chain fed by Municipal Waste",
+    "authors": "A. L. Croella, L. Fraccascia",
+    "venue": "Computers & Industrial Engineering",
+    "year": 2024,
+    "doi": "10.1016/j.cie.2024.110714",
+    "links": []
+  },
+  {
+    "id": "waste-network-2024",
+    "title": "Optimal Network Design for Municipal Waste Management: Application to the Metropolitan City of Rome",
+    "authors": "M. Boresta, A. L. Croella, C. Gentile, L. Palagi, D. M. Pinto, G. Stecca, P. Ventura",
+    "venue": "Logistics",
+    "year": 2024,
+    "doi": "10.3390/logistics8030079",
+    "links": []
   }
 ]

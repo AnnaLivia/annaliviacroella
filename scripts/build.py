@@ -9,20 +9,36 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content'
 TEMPLATE = (ROOT / 'templates/base.html').read_text(encoding='utf-8')
 PUBLICATIONS = json.loads((CONTENT / 'publications.json').read_text(encoding='utf-8'))
+TEACHING = json.loads((CONTENT / 'teaching.json').read_text(encoding='utf-8'))
+HOME_PUBLICATION_IDS = ('train-routing-2026', 'clustering-bounds-2026', 'train-rescheduling-2024')
 NAV = [('research', 'Research'), ('publications', 'Publications'), ('software', 'Software'), ('teaching', 'Teaching'), ('curriculum', 'CV')]
-SITE_URL = 'https://annalivia.github.io/academic-website/'
+SITE_URL = 'https://annalivia.github.io/annaliviacroella/'
 
-AWARDS = '''<ul class="awards-list">
-<li><time>2025</time><div><strong>Young Women 4 OR 2024–25</strong><span>EURO WISDOM Forum · February 2025</span></div></li>
-<li><time>2022</time><div><strong>Honorable Mention — RAS Student Paper Competition</strong><span>INFORMS Railway Applications Section · October 2022</span></div></li>
-<li><time>2022</time><div><strong>Finalist — AIROYoung Best Thesis</strong><span>One of four finalists · Optimization and Decision Science (ODS 2022)</span></div></li>
-<li><time>2018</time><div><strong>Outstanding graduate recognition</strong><span>One of 400 outstanding students recognized by Sapienza University of Rome</span></div></li>
-</ul>'''
+AWARDS = json.loads((CONTENT / 'awards.json').read_text(encoding='utf-8'))
+HOME_AWARD_IDS = ('young-women-4-or', 'ras-student-paper-2022', 'outstanding-graduate-2018')
+
+
+def award_list(root, featured=False):
+    by_id = {a['id']: a for a in AWARDS}
+    awards = [by_id[award_id] for award_id in HOME_AWARD_IDS] if featured else AWARDS
+    rows = []
+    for award in awards:
+        date = ' datetime="' + escape(award['date'], quote=True) + '"' if award.get('date') else ''
+        year = '<time' + date + '>' + escape(award['year']) + '</time>'
+        title = escape(award['title'])
+        if featured:
+            link = root + 'curriculum/#' + award['id']
+            rows.append('<li>' + year + '<a href="' + escape(link, quote=True) + '">' + title + '</a></li>')
+        else:
+            rows.append('<li id="' + escape(award['id'], quote=True) + '">' + year + '<div><strong>' + title + '</strong><span>' + escape(award['details']) + '</span></div></li>')
+    css_class = 'awards-preview' if featured else 'awards-list'
+    return '<ul class="' + css_class + '">' + ''.join(rows) + '</ul>'
+
 
 RESEARCH_CARDS = '''<div class="research-grid">
-<article class="research-item"><span class="research-number">01</span><h3>Railway operations<br>&amp; scheduling</h3><p>Train dispatching, routing selection and rescheduling. Optimization approaches for disruption management and safe place assignment.</p></article>
-<article class="research-item"><span class="research-number">02</span><h3>Clustering<br>&amp; optimization</h3><p>Large-scale minimum sum-of-squares clustering, strong bounds and anticlustering-based validation. Research interests include fair clustering.</p></article>
-<article class="research-item"><span class="research-number">03</span><h3>Resource allocation<br>&amp; sustainability</h3><p>Waste management and job shop scheduling, alongside teaching resources on optimizing food donation delivery.</p></article>
+<article class="research-item"><span class="research-number">01</span><h3>Railway operations<br>&amp; scheduling</h3><p>Train dispatching, routing selection and rescheduling. Optimization approaches for disruption management and safe place assignment.</p><a class="text-link" href="{{root}}publications/#train-routing-2026">Related publications →</a></article>
+<article class="research-item"><span class="research-number">02</span><h3>Clustering<br>&amp; optimization</h3><p>Large-scale minimum sum-of-squares clustering, strong bounds and anticlustering-based validation.</p><a class="text-link" href="{{root}}publications/#clustering-bounds-2026">Related publication →</a></article>
+<article class="research-item"><span class="research-number">03</span><h3>Resource allocation<br>&amp; sustainability</h3><p>Waste management and job shop scheduling, alongside teaching resources on optimizing food donation delivery.</p><a class="text-link" href="{{root}}software/#sos">Explore the teaching tool →</a></article>
 </div>'''
 
 COURSES = [
@@ -34,10 +50,6 @@ COURSES = [
 ]
 
 DETAILS = {
-    'announcements': ('Announcements archive', 'Teaching', 'Previous course announcements and examination notices.'),
-    'publications/avoc': ('AVOC', 'Software · Clustering', 'Anticlustering Validation Of Clustering.'),
-    'publications/tsrsp': ('Train Single-Routing Selection Problem', 'Software · Railway optimization', 'Research article and benchmark instances for the TSRSP.'),
-    'publications/sos': ('SoS — Solution Simulator', 'Software · Teaching case', 'An offline application for the teaching case “Optimizing Food Donation Delivery for Nonprofit Company”.'),
     'teaching/analisi-matematica-i-2627': ('Analisi Matematica I', 'Teaching · 2026–2027', 'Sapienza University of Rome · Ingegneria Gestionale · Canale A–K'),
 }
 for slug, year, title, description in COURSES:
@@ -47,21 +59,53 @@ for slug, year, title, description in COURSES:
             DETAILS[f'teaching/{slug}/{child}'] = (child_title, 'Laboratorio di Ricerca Operativa · ' + year, 'Sapienza University of Rome · Course resources')
 
 
-def publication_list(root, selected=True):
+def publication_list(root, publication_ids=None):
     items = []
-    for publication in sorted(PUBLICATIONS, key=lambda p: -p['year']):
+    if publication_ids is None:
+        publications = sorted(PUBLICATIONS, key=lambda p: -p['year'])
+    else:
+        by_id = {p['id']: p for p in PUBLICATIONS}
+        publications = [by_id[publication_id] for publication_id in publication_ids]
+    for publication in publications:
         p = publication
-        if selected and not p.get('selected', True):
-            continue
         doi = 'https://doi.org/' + p['doi']
         authors = escape(p['authors']).replace('A. L. Croella', '<strong>A. L. Croella</strong>')
         links = [f'<a href="{doi}">Published version ↗</a>']
         for link in p.get('links', []):
             url = link['url'] if link['url'].startswith('https://') else root + link['url']
             links.append(f'<a href="{escape(url, quote=True)}">{escape(link["label"])} ↗</a>')
-        award = f'<p class="award-note">{escape(p["award"])}</p>' if p.get('award') else ''
-        items.append(f'''<article class="publication" data-publication><time class="publication-year">{p['year']}</time><div><h3><a href="{doi}">{escape(p['title'])}</a></h3><p>{authors}</p><p class="publication-venue"><em>{escape(p['venue'])}</em>, {p['year']}</p>{award}<div class="publication-links">{''.join(links)}</div></div></article>''')
+        items.append(f'''<article class="publication" id="{escape(p['id'], quote=True)}" data-publication><time class="publication-year">{p['year']}</time><div><h3><a href="{doi}">{escape(p['title'])}</a></h3><p>{authors}</p><p class="publication-venue"><em>{escape(p['venue'])}</em>, {p['year']}</p><div class="publication-links">{''.join(links)}</div></div></article>''')
     return '\n'.join(items)
+
+
+def course_overview(route, root):
+    course = TEACHING[route.split('/')[1]]
+    rows = []
+
+    def row(label, value):
+        rows.append('<div><dt>' + label + ':</dt><dd>' + value + '</dd></div>')
+
+    if route.count('/') == 1:
+        for label, key in [('Orario', 'schedule'), ('Periodo', 'period'), ('Aula', 'room')]:
+            row(label, escape(course[key]))
+        if course['online_url'] != course.get('classroom_url'):
+            row('Lezioni online', '<a href="' + escape(course['online_url'], quote=True) + '">' + escape(course['online_label']) + ' ↗</a>')
+    classroom = ''
+    if course.get('classroom_url'):
+        classroom = '<a href="' + escape(course['classroom_url'], quote=True) + '">Pagina del corso ↗</a> '
+    classroom += '<span class="classroom-code">Codice: <code>' + escape(course['classroom_code']) + '</code></span>'
+    row('Google Classroom', classroom)
+    instructors = []
+    for teacher in course['instructors']:
+        name = escape(teacher['name'])
+        if teacher.get('url'):
+            url = root + teacher['url'] if teacher['url'].startswith('#') else teacher['url']
+            name = '<a href="' + escape(url, quote=True) + '">' + name + '</a>'
+        instructors.append(name)
+    row('Docenti', ', '.join(instructors))
+    if course.get('tutor'):
+        row('Tutor', escape(course['tutor']))
+    return '<div class="course-overview"><dl class="course-facts">' + ''.join(rows) + '</dl></div>'
 
 
 def substitute(text, values):
@@ -83,12 +127,14 @@ def build_page(route, title, body, section='', lang='en', description=''):
     root = '../' * len(route.split('/')) if route else './'
     target = ROOT / route / 'index.html'
     values = {
-        'root': root, 'selected_publications': publication_list(root), 'awards': AWARDS,
-        'all_publications': publication_list(root, selected=False), 'publication_count': len(PUBLICATIONS),
-        'research_cards': RESEARCH_CARDS, 'year': datetime.now(timezone.utc).year,
+        'root': root, 'awards': award_list(root),
+        'featured_awards': award_list(root, featured=True),
+        'all_publications': publication_list(root), 'publication_count': len(PUBLICATIONS),
+        'selected_publications': publication_list(root, HOME_PUBLICATION_IDS),
+        'research_cards': RESEARCH_CARDS.replace('{{root}}', root), 'year': datetime.now(timezone.utc).year,
         'navigation': navigation(section, root), 'title': escape(title),
         'canonical': SITE_URL + (route + '/' if route else ''),
-        'lang': lang, 'page_class': 'home-page' if not route else 'inner-page',
+        'lang': lang, 'page_class': 'home-page' if not route else 'inner-page teaching-page' if section == 'teaching' else 'inner-page',
         'description': escape(description or 'Anna Livia Croella — Operations Research, Universitas Mercatorum and Sapienza University of Rome.', quote=True),
     }
     if route == 'teaching':
@@ -119,33 +165,34 @@ for file in sorted((CONTENT / 'pages').glob('*.html')):
     route = file.stem.replace('__', '/')
     title, label, intro = DETAILS[route]
     root = '../' * len(route.split('/'))
-    section = 'teaching' if route.startswith('teaching/') or route == 'announcements' else 'software'
-    parent = 'teaching' if section == 'teaching' else 'software'
+    section = 'teaching'
+    parent = 'teaching'
     breadcrumb = f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{root}">Home</a><span aria-hidden="true">/</span><a href="{root}{parent}/">{parent.title()}</a></nav>'
     content = file.read_text(encoding='utf-8')
     notice = ''
     if route.startswith('teaching/') and '2627' not in route:
         notice = '<p class="archive-notice">Archived course page. Information and materials refer to the academic year shown above. <a href="' + root + 'teaching/">View current teaching →</a></p>'
-    if route == 'announcements':
-        notice = '<p class="archive-notice">Archived announcements from the previous site. For current information, consult the relevant <a href="' + root + 'teaching/">course page</a>.</p>'
     course_nav = ''
-    if 'lab-ro-' in route:
+    if 'lab-ro-' in route and route.count('/') > 1:
         parent_route = '/'.join(route.split('/')[:2])
         links = []
         for suffix, name in [('', 'Overview'), ('/corso', 'Corso'), ('/materiale', 'Materiale'), ('/competizione', 'Competizione')]:
             active = ' aria-current="page"' if route == parent_route + suffix else ''
             links.append(f'<a href="{root}{parent_route}{suffix}/"{active}>{name}</a>')
         course_nav = '<nav class="course-navigation" aria-label="Course pages">' + ''.join(links) + '</nav>'
-    body = f'<div class="page-heading">{breadcrumb}<p class="eyebrow">{escape(label)}</p><h1>{escape(title)}</h1><p class="page-intro">{escape(intro)}</p></div><div class="page-body">{notice}{course_nav}<div class="prose">{content}</div></div>'
+    overview = course_overview(route, root)
+    subject = escape(TEACHING[route.split('/')[1]]['email_subject'])
+    note = f'<p class="course-note">Per comunicazioni sul corso, indica <strong>«{subject}»</strong> nell’oggetto dell’email. <a href="{root}#contact">Contatti e ricevimento →</a></p>'
+    body = f'<div class="page-heading">{breadcrumb}<p class="eyebrow">{escape(label)}</p><h1>{escape(title)}</h1><p class="page-intro">{escape(intro)}</p></div><div class="page-body">{notice}{course_nav}{overview}<div class="prose course-content">{content}</div>{note}</div>'
     pages.append(build_page(route, title, body, section, 'it' if section == 'teaching' else 'en'))
 
 error_page = substitute(TEMPLATE, {
-    'root': '/academic-website/', 'lang': 'en', 'title': 'Page not found',
+    'root': '/annaliviacroella/', 'lang': 'en', 'title': 'Page not found',
     'description': 'The requested page could not be found.',
     'canonical': SITE_URL + '404.html', 'page_class': 'inner-page',
     'year': datetime.now(timezone.utc).year,
-    'navigation': navigation('', '/academic-website/'),
-    'content': '<div class="page-heading"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="page-intro">The page may have moved. Browse research, publications or teaching from the navigation above.</p></div><div class="page-body"><a class="button button-primary" href="/academic-website/">Back to the homepage</a></div>',
+    'navigation': navigation('', '/annaliviacroella/'),
+    'content': '<div class="page-heading"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="page-intro">The page may have moved. Browse research, publications or teaching from the navigation above.</p></div><div class="page-body"><a class="button button-primary" href="/annaliviacroella/">Back to the homepage</a></div>',
 })
 (ROOT / '404.html').write_text(error_page, encoding='utf-8')
 urls = [SITE_URL + (str(p.parent.relative_to(ROOT)).replace('\\', '/') + '/' if p.parent != ROOT else '') for p in pages]
