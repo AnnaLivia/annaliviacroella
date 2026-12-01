@@ -1,6 +1,6 @@
 # Anna Livia Croella
 
-**Planned website address: https://annalivia.github.io/annaliviacroella/**
+**[Visit the website](https://annalivia.github.io/annaliviacroella/)**
 
 Personal academic website of Anna Livia Croella, tenure-track Assistant Professor at **Universitas Mercatorum**, Faculty of Technological and Innovation Sciences, and lecturer at **DIAG, Sapienza University of Rome**.
 
@@ -38,7 +38,7 @@ Replace **`curriculum/cv.pdf`**, keeping this exact filename. The CV page links 
 
 The repository name is `annaliviacroella`; the GitHub account remains `AnnaLivia`. GitHub project Pages therefore uses `https://annalivia.github.io/annaliviacroella/`. A root address of `annaliviacroella.github.io` requires an account with that name (or a separately configured domain).
 
-The repository stays private while the website is being completed, and GitHub Pages is disabled. Reviewed source changes can be synchronized to the private repository without publishing the site. Re-enable GitHub Pages only when publication is explicitly requested. The title shown in browser tabs is **Anna Livia Croella**.
+The repository is public and GitHub Pages publishes from branch `main`, directory `/`. The original `Immagini, loghi e altro/` folder remains local and excluded from Git. The title shown in browser tabs is **Anna Livia Croella**.
 
 After editing, regenerate the published HTML:
 
@@ -46,7 +46,7 @@ After editing, regenerate the published HTML:
 python scripts/build.py
 ```
 
-The builder uses the Python standard library and does not access the network. Commit both source changes and generated HTML when synchronizing the private repository. Keep GitHub Pages disabled until publication is explicitly authorized; at that point enable it from branch `main`, directory `/`. Direct edits to generated `index.html` files are overwritten by the next build.
+The builder uses the Python standard library and does not access the network. Preview edits locally, then commit both source changes and generated HTML and push to `main`. GitHub Pages publishes the update automatically. Direct edits to generated `index.html` files are overwritten by the next build.
 
 ## Content organization
 
