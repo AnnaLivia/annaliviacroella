@@ -71,18 +71,11 @@ def publication_list(root, publication_ids=None):
         p = publication
         doi = 'https://doi.org/' + p['doi']
         authors = escape(p['authors']).replace('A. L. Croella', '<strong>A. L. Croella</strong>')
-        venue_details = ', ' + escape(str(p['volume'])) if p.get('volume') else ''
-        if p.get('issue'):
-            venue_details += '(' + escape(str(p['issue'])) + ')'
-        if p.get('article_number'):
-            venue_details += ', article ' + escape(str(p['article_number']))
-        elif p.get('pages'):
-            venue_details += ', ' + escape(p['pages'])
         links = [f'<a href="{doi}">Published version ↗</a>']
         for link in p.get('links', []):
             url = link['url'] if link['url'].startswith('https://') else root + link['url']
             links.append(f'<a href="{escape(url, quote=True)}">{escape(link["label"])} ↗</a>')
-        items.append(f'''<article class="publication" id="{escape(p['id'], quote=True)}" data-publication><time class="publication-year">{p['year']}</time><div><h3><a href="{doi}">{escape(p['title'])}</a></h3><p>{authors}</p><p class="publication-venue"><em>{escape(p['venue'])}</em>{venue_details}, {p['year']}</p><div class="publication-links">{''.join(links)}</div></div></article>''')
+        items.append(f'''<article class="publication" id="{escape(p['id'], quote=True)}" data-publication><time class="publication-year">{p['year']}</time><div><h3><a href="{doi}">{escape(p['title'])}</a></h3><p>{authors}</p><p class="publication-venue"><em>{escape(p['venue'])}</em>, {p['year']}</p><div class="publication-links">{''.join(links)}</div></div></article>''')
     return '\n'.join(items)
 
 
