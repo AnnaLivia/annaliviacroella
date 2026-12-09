@@ -56,7 +56,7 @@ Each section owns its detailed information; the other pages link to it instead o
 | --- | --- |
 | Home | Personal introduction, role, MATH-06/A sector, affiliations, research interests, three selected publications, three award highlights, contact details and office hours |
 | Research | Research approach and detailed scientific themes |
-| Publications | The ten journal articles and teaching cases listed in the CV, with DOI links and associated resources |
+| Publications | The eleven journal articles and teaching cases listed in the CV, with DOI links and associated resources |
 | Software | Project catalogue with direct links to code, data and documentation in the repositories |
 | Teaching | Current/past courses; each course owns its timetable, syllabus, assessment and materials |
 | CV | Three most recent academic positions, PhD/MSc/BSc education, awards and full CV document |
