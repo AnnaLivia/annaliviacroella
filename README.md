@@ -73,7 +73,7 @@ Open http://localhost:8000. No Node.js, application server or Jekyll build is re
 
 ## Assets and sources
 
-- Portrait: owner-provided photograph, converted to monochrome with imagegen and encoded as JPEG for the homepage on 9 December 2026. Previous portrait preserved among the owner's local materials.
+- Portrait: original owner-provided color photograph, encoded as JPEG for the homepage on 9 December 2026. Original and previous portraits are preserved among the owner's local materials.
 - Sapienza logo and teaching competition images: the owner's original website.
 - Mercatorum logo: [official university website](https://www.unimercatorum.it/img/logo/logo.png), downloaded on 30 November 2026. The logo is used to identify the affiliation.
 - Inter and Source Serif 4 fonts are served locally; their SIL Open Font License files are included in `assets/fonts/`.
@@ -90,4 +90,4 @@ The original **`Immagini, loghi e altro/`** folder is preserved locally and rema
 
 Academic positions and education on the CV page display the corresponding university logos. The Pisa logo is the official SVG from https://www.unipi.it/wp-content/uploads/Raggruppa-3020.svg, downloaded on 9 December 2026; Mercatorum and Sapienza reuse the existing local assets.
 
-Homepage portrait: `assets/portrait-bw.jpg`; the circular crop is controlled by `.portrait` in `assets/academic.css`, with centered horizontal positioning and no lateral translation.
+Homepage portrait: `assets/portrait-color.jpg`; the circular crop is controlled by `.portrait` in `assets/academic.css`, with centered horizontal positioning and no lateral translation.
