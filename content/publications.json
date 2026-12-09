@@ -1,14 +1,5 @@
 [
   {
-    "id": "adaptive-repair-scheduling-2026",
-    "links": [],
-    "title": "Adaptive repair scheduling under uncertainty in electrical distribution networks",
-    "authors": "A. Maji, A. L. Croella, G. D’Agostino, L. Palagi, A. Tofani",
-    "venue": "Sustainable Energy, Grids and Networks",
-    "year": 2026,
-    "doi": "10.1016/j.segan.2026.102644"
-  },
-  {
     "title": "An exact approach for the Train Single-Routing Selection Problem",
     "authors": "A. L. Croella, F. Furini, I. Ljubić, B. Pascariu, P. Pellegrini, P. San Segundo",
     "venue": "European Journal of Operational Research",
@@ -35,6 +26,15 @@
       }
     ],
     "id": "clustering-bounds-2026"
+  },
+  {
+    "id": "adaptive-repair-scheduling-2026",
+    "links": [],
+    "title": "Adaptive repair scheduling under uncertainty in electrical distribution networks",
+    "authors": "A. Maji, A. L. Croella, G. D’Agostino, L. Palagi, A. Tofani",
+    "venue": "Sustainable Energy, Grids and Networks",
+    "year": 2026,
+    "doi": "10.1016/j.segan.2026.102644"
   },
   {
     "title": "MaxSAT approach for solving a new Dynamic Discretization Discovery model for train rescheduling problems",
