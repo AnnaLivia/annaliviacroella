@@ -2,7 +2,7 @@
 
 **[Visit the website](https://annalivia.github.io/annaliviacroella/)**
 
-Personal academic website of Anna Livia Croella, tenure-track Assistant Professor at **Universitas Mercatorum**, Faculty of Technological and Innovation Sciences, and Adjunct Professor at **DIAG, Sapienza University of Rome**.
+Personal academic website of Anna Livia Croella, tenure-track Assistant Professor at **Universitas Mercatorum**, Department of Engineering and Science, and Adjunct Professor at **DIAG, Sapienza University of Rome**.
 
 The office remains at Sapienza: **Room A102, Via Ariosto 25, 00185 Rome, Italy**.
 
@@ -86,3 +86,5 @@ The site supports small screens, keyboard navigation, reduced motion, printing a
 `assets/` contains only the images, fonts, licences, stylesheet and script used by the current pages. `content/`, `templates/` and `scripts/build.py` are the editable sources; the generated HTML is required for the static site.
 
 The original **`Immagini, loghi e altro/`** folder is preserved locally and remains excluded from Git by `.gitignore`. Temporary imports, screenshots and caches are not part of the repository.
+
+Academic positions and education on the CV page display the corresponding university logos. The Pisa logo is the official SVG from https://www.unipi.it/wp-content/uploads/Raggruppa-3020.svg, downloaded on 9 December 2026; Mercatorum and Sapienza reuse the existing local assets.

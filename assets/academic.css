@@ -27,6 +27,13 @@ html:not(.has-js) .search-row{display:none}
 
 .affiliation .affiliation-role{font-size:.74rem;font-weight:600;color:var(--accent);margin-bottom:6px}
 
+.timeline li.timeline-institution{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px;align-items:start}
+.institution-logo{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:7px}
+.institution-logo:hover{border-color:var(--accent)}
+.institution-logo img{width:128px;height:62px;object-fit:contain}
+.timeline-details{min-width:0}
+@media(max-width:640px){.timeline li.timeline-institution{grid-template-columns:1fr;gap:14px}.institution-logo{width:148px}.timeline li.timeline-institution h3{text-wrap:wrap}}
+
 .awards-preview{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.awards-preview li{margin:0;padding:19px 0 0;border-top:1px solid var(--line)}.awards-preview time{display:block;color:var(--muted);font:400 1rem var(--serif);margin-bottom:10px}.awards-preview a{font:600 1.15rem/1.45 var(--serif);color:var(--ink);text-decoration:none}.awards-preview a:hover{color:var(--accent)}.awards-list li:target{scroll-margin-top:100px;background:var(--wash);border-radius:4px}@media(max-width:640px){.awards-preview{grid-template-columns:1fr;gap:19px}.awards-preview li{padding-top:15px}.awards-preview time{margin-bottom:5px}.awards-preview a{font-size:1.08rem}}
 
 .research-approach{padding-top:56px}.research-approach h1{font-size:2.95rem;margin-bottom:24px}.software-heading{max-width:none}.software-heading h1{text-wrap:wrap}.software-heading .page-intro{max-width:none}@media(max-width:640px){.research-approach{padding-top:35px}.research-approach h1{font-size:2.35rem}}
